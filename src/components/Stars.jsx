@@ -1,31 +1,20 @@
+import React from "react";
 import Star from "./Star";
-import PropTypes from 'prop-types';
-import { nanoid } from 'nanoid' // библиотека, создающая уникальный ID
+import shortid from "shortid";
 
-export default function Stars(props) {
-    const { count } = props;
-    if (!Number.isInteger(count) || typeof count !== 'number' || isNaN(count) || count < 1 || count > 5) {
-        return null;
-    };
+const Stars = ({ count }) => {
+  const isValidRating = count > 5 || count < 1;
+  const countStars = [...new Array(count).fill(0)];
 
-    const starsItem = [];
-    for (let i = 0; i < count; i++) {
-        starsItem.push(<Star key={nanoid(10)} />);
-    }
-
-    console.log(starsItem);
-
-    return (
-        <ul className="card-body-stars u-clearfix">
-            {starsItem}
-        </ul>
-    );
-}
-
-Stars.defaultProps = {
-    count: 0,
+  return isValidRating ? null : (
+    <ul className="card-body-stars u-clearfix">
+      {countStars.map(() => (
+        <li key={shortid.generate()}>
+          <Star />
+        </li>
+      ))}
+    </ul>
+  );
 };
 
-Star.propTypes = {
-    count: PropTypes.number,
-};
+export default Stars;
